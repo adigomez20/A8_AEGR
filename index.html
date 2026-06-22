@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel de Gráficos - Pobreza en México 2008-2018</title>
+
+<script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+
+<script>
+google.charts.load('current', {'packages':['corechart']});
+google.charts.setOnLoadCallback(drawCharts);
+
+function drawCharts() {
+
+    // Paleta de colores
+    var colores = ['#F48FB1', '#CE93D8', '#F8BBD0', '#B39DDB', '#F06292'];
+
+    // Gráfico 1
+    var data1 = google.visualization.arrayToDataTable([
+        ['Indicador', '2008', '2018'],
+        ['Pobreza', 49.5, 52.4],
+        ['Pobreza Extrema', 12.3, 9.3]
+    ]);
+
+    var chart1 = new google.visualization.BarChart(document.getElementById('grafico1'));
+    chart1.draw(data1, {
+        title: 'Número de Personas en Situación de Pobreza (Millones)',
+        width: 700,
+        height: 400,
+        colors: colores
+    });
+
+    // Gráfico 2
+    var data2 = google.visualization.arrayToDataTable([
+        ['Indicador', '2008', '2018'],
+        ['Pobreza', 44.4, 41.9],
+        ['Pobreza Extrema', 11.0, 7.4]
+    ]);
+
+    var chart2 = new google.visualization.ColumnChart(document.getElementById('grafico2'));
+    chart2.draw(data2, {
+        title: 'Porcentaje de Pobreza y Pobreza Extrema',
+        width: 700,
+        height: 400,
+        colors: colores
+    });
+
+    // Gráfico 3
+    var data3 = google.visualization.arrayToDataTable([
+        ['Zona', '2008', '2018'],
+        ['Rural', 62.5, 55.3],
+        ['Urbana', 38.9, 37.6]
+    ]);
+
+    var chart3 = new google.visualization.AreaChart(document.getElementById('grafico3'));
+    chart3.draw(data3, {
+        title: 'Pobreza en Zonas Rurales y Urbanas',
+        width: 700,
+        height: 400,
+        colors: ['#BA68C8', '#F48FB1']
+    });
+
+    // Gráfico 4
+    var data4 = google.visualization.arrayToDataTable([
+        ['Carencia', '2008', '2018'],
+        ['Rezago Educativo', 21.9, 16.9],
+        ['Acceso a Salud', 38.4, 16.2],
+        ['Seguridad Social', 65.0, 57.3],
+        ['Calidad de Vivienda', 17.7, 11.1],
+        ['Servicios Básicos', 22.9, 19.8],
+        ['Alimentación', 21.7, 20.4]
+    ]);
+
+    var chart4 = new google.visualization.LineChart(document.getElementById('grafico4'));
+    chart4.draw(data4, {
+        title: 'Carencias Sociales 2008-2018',
+        width: 700,
+        height: 400,
+        colors: ['#E1BEE7', '#F48FB1']
+    });
+
+    // Gráfico 5 CORREGIDO
+    var data5 = google.visualization.arrayToDataTable([
+        ['Grupo', '2008', '2018'],
+        ['Hablantes de Lengua Indígena', 76.0, 74.9],
+        ['No Hablantes de Lengua Indígena', 41.4, 39.4]
+    ]);
+
+    var chart5 = new google.visualization.ColumnChart(document.getElementById('grafico5'));
+    chart5.draw(data5, {
+        title: 'Pobreza según Condición Indígena',
+        width: 700,
+        height: 400,
+        colors: ['#F8BBD0', '#CE93D8']
+    });
+
+}
+</script>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    margin:20px;
+    background: linear-gradient(135deg, #fde2e4, #e0c3fc);
+}
+
+h1{
+    text-align:center;
+    color:#6A1B9A;
+    margin-bottom:30px;
+}
+
+.panel{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.grafico{
+    background: #ffffffcc;
+    margin:15px;
+    padding:15px;
+    border-radius:15px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.15);
+    backdrop-filter: blur(5px);
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>Panel de Visualización de Datos: Pobreza en México (2008-2018)</h1>
+
+<div class="panel">
+
+    <div class="grafico">
+        <div id="grafico1"></div>
+    </div>
+
+    <div class="grafico">
+        <div id="grafico2"></div>
+    </div>
+
+    <div class="grafico">
+        <div id="grafico3"></div>
+    </div>
+
+    <div class="grafico">
+        <div id="grafico4"></div>
+    </div>
+
+    <div class="grafico">
+        <div id="grafico5"></div>
+    </div>
+
+</div>
+
+</body>
+</html>
